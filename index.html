@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ébrielle, perruques de caractère</title>
+<meta name="description" content="Ébrielle, marque de perruques fictive imaginée à Abidjan. Projet personnel de Yves Désiré Goabi.">
+<meta name="theme-color" content="#1c070b">
+<link rel="preload" href="police/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="attente">
+<a class="saut" href="#collection">Aller à la collection</a>
+
+<header class="entete">
+  <a class="entete-nom" href="#haut">Ébrielle</a>
+  <nav class="entete-menu" aria-label="Menu principal">
+    <a href="#collection">Les perruques</a>
+    <a href="#pack">Composer un pack</a>
+    <a href="#entretien">Entretien</a>
+  </nav>
+  <button class="bouton-panier" type="button">Panier <span class="compte" aria-live="polite">0</span></button>
+  <button class="bouton-menu" type="button" aria-label="Ouvrir le menu"><i></i><i></i></button>
+</header>
+
+<main id="haut">
+  <!-- 1. La vitrine. La section est tres haute ; son contenu reste colle a l'ecran.
+       C'est la position du defilement qui fait avancer la scene (voir page.js). -->
+  <section class="vitrine" aria-label="Les perruques en scène">
+    <div class="ecran">
+      <canvas class="toile" aria-hidden="true"></canvas>
+      <div class="ouverture">
+        <h1 class="logo" aria-label="Ébrielle"></h1>
+        <p class="signature">Perruques de caractère, Abidjan</p>
+      </div>
+      <div class="titre">
+        <h2>Sept chevelures, <br><em>un seul reflet&nbsp;: le tien.</em></h2>
+        <p>Fais défiler pour les rencontrer</p>
+      </div>
+      <div class="legende">
+        <div>
+          <h3 class="legende-nom"></h3>
+          <p class="legende-texte"></p>
+        </div>
+        <div class="legende-suite">
+          <p class="legende-type"></p>
+          <a class="bouton legende-lien" href="#collection">Voir cette perruque</a>
+        </div>
+      </div>
+      <nav class="reperes" aria-label="Choisir une perruque"></nav>
+    </div>
+  </section>
+
+  <!-- 2. Gros plan -->
+  <section class="grosplan">
+    <img src="img/grosplan.webp" width="1800" height="900" loading="lazy" alt="Gros plan sur des mèches brunes qui ondulent">
+    <h2 data-apparait>De près,<br><em>ça bouge encore.</em></h2>
+  </section>
+
+  <!-- 3. Collection -->
+  <section class="collection" id="collection">
+    <div class="collection-tete">
+      <h2 data-apparait>La collection</h2>
+      <fieldset class="filtres"><legend class="cache">Filtrer par texture</legend></fieldset>
+      <p class="resultat cache" aria-live="polite"></p>
+    </div>
+    <ul class="grille"></ul>
+  </section>
+
+  <!-- 4. Pack de tissages -->
+  <section class="pack" id="pack">
+    <div class="pack-tringle" aria-hidden="true"></div>
+    <form class="pack-form">
+      <h2 data-apparait>Compose ton pack</h2>
+      <p>Trois tissages, trois longueurs. Regarde-les pousser sur la tringle.</p>
+      <div class="pack-choix"></div>
+      <div class="pack-longueurs"></div>
+      <button class="lien degrade" type="button">Faire un dégradé naturel</button>
+      <label class="coche"><input type="checkbox" name="fermeture"><span>Ajouter une fermeture en dentelle</span><b class="prix-fermeture"></b></label>
+      <div class="achat"><output class="prix pack-prix"></output><button class="bouton" type="submit">Ajouter au panier</button></div>
+    </form>
+  </section>
+
+  <!-- 5. Ecrin et entretien -->
+  <section class="soin" id="entretien">
+    <div class="ecrin">
+      <img src="img/ecrin.webp" width="1200" height="890" loading="lazy" alt="Coffret bordeaux Ébrielle fermé par une bande cuivre">
+      <div data-apparait>
+        <h2>Elle arrive<br>dans son écrin</h2>
+        <p>Le coffret sert ensuite de rangement, à l’abri de la poussière et du soleil.</p>
+      </div>
+    </div>
+    <h3 class="gestes-titre" data-apparait>Quatre gestes pour la garder belle</h3>
+    <ol class="gestes">
+      <li data-apparait><h4>Démêler</h4><p>Peigne à dents larges, des pointes vers les racines. Jamais l’inverse.</p></li>
+      <li data-apparait><h4>Laver</h4><p>Eau tiède et shampoing doux, sans frotter ni tordre les longueurs.</p></li>
+      <li data-apparait><h4>Sécher</h4><p>À l’air libre, sur un support. La chaleur directe abîme la dentelle.</p></li>
+      <li data-apparait><h4>Ranger</h4><p>Sur son buste ou dans l’écrin, bien sèche et démêlée.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="pied">
+  <p class="pied-nom">Ébrielle</p>
+  <nav aria-label="Bas de page"><a href="#collection">Les perruques</a><a href="#pack">Composer un pack</a><a href="#entretien">Entretien</a><a class="rejouer" href="#haut">Revoir le lever de rideau</a></nav>
+  <p>Marque fictive imaginée, dessinée et développée par Yves Désiré Goabi pour son portfolio. Les prix sont des exemples, rien n’est à vendre ici.</p>
+</footer>
+
+<!-- Fiche produit : la scene 3D vient se placer dans cette fenetre -->
+<dialog class="fiche" aria-labelledby="fiche-nom">
+  <div class="fiche-scene"></div>
+  <button class="fiche-retour" type="button">Retour</button>
+  <button class="bouton-panier fiche-panier" type="button">Panier <span class="compte">0</span></button>
+  <label class="tourner"><span>Glisse pour tourner</span><input type="range" min="-180" max="180" value="0" aria-label="Tourner la perruque"></label>
+  <form class="fiche-panneau">
+    <h2 id="fiche-nom"></h2>
+    <p class="fiche-texte"></p>
+    <div class="fiche-choix"></div>
+    <div class="achat"><output class="prix fiche-prix"></output><button class="bouton" type="submit">Ajouter au panier</button></div>
+    <nav class="voisines" aria-label="Autres perruques"><a class="precedente" href="#"></a><a class="suivante" href="#"></a></nav>
+  </form>
+</dialog>
+
+<dialog class="panier" aria-label="Panier">
+  <div class="panier-tete"><h2>Ton panier</h2><button class="fermer" type="button" aria-label="Fermer le panier"></button></div>
+  <ul class="lignes"></ul>
+  <div class="panier-vide"><p>Il est encore vide.</p><a class="bouton" href="#collection">Voir les perruques</a></div>
+  <div class="panier-bas"><p class="total"><span>Total</span><output></output></p><button class="bouton commander" type="button">Passer la commande</button></div>
+</dialog>
+
+<dialog class="commande" aria-labelledby="commande-titre">
+  <div class="commande-tete"><p class="entete-nom">Ébrielle</p><button class="fermer" type="button" aria-label="Quitter la commande"></button></div>
+  <p class="demo">Démonstration : rien n’est envoyé ni payé, et tes réponses s’effacent quand tu quittes.</p>
+  <div class="commande-corps">
+    <form class="etapes" novalidate>
+      <ol class="fil" aria-label="Étapes"><li>Coordonnées</li><li>Livraison</li><li>Vérification</li></ol>
+      <h2 id="commande-titre" tabindex="-1"></h2>
+      <div class="etape"></div>
+      <div class="etape-boutons"><button class="lien etape-retour" type="button">Revenir</button><button class="bouton" type="submit">Continuer</button></div>
+    </form>
+    <aside class="recap" aria-label="Récapitulatif"><ul></ul><p class="total"><span>Total</span><output></output></p></aside>
+  </div>
+</dialog>
+
+<dialog class="menu" aria-label="Menu">
+  <button class="fermer" type="button" aria-label="Fermer le menu"></button>
+  <nav><a href="#collection">Les perruques</a><a href="#pack">Composer un pack</a><a href="#entretien">Entretien</a></nav>
+</dialog>
+
+<p class="annonce" role="status"></p>
+<script type="module" src="page.js"></script>
+</body>
+</html>
