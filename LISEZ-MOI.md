@@ -13,7 +13,8 @@ Projet personnel de Yves Désiré Goabi. Site statique : du HTML, du CSS et du J
 
 - `contenu.js` : noms, textes, options, prix et calculs de prix. C'est ici qu'on change un mot ou un prix.
 - `index.html` et `style.css` : la structure, puis l'apparence (ordinateur, téléphone, version calme).
-- `page.js` : le chef d'orchestre. Il lit le défilement et prévient la scène et les textes.
+- `page.js` : le chef d'orchestre. Il retient la perruque choisie et prévient la scène et les textes.
+- `gestes.js` : la navigation de la vitrine au pavé tactile, au doigt et à la souris.
 - `scene.js` : la scène dessinée par la carte graphique avec Three.js (velours, eau, perruques, rideau).
 - `fiche.js` : la fiche produit et le tour complet. `collection.js` : la grille et ses filtres.
 - `pack.js` : le composeur de tissages. `panier.js` : le panier. `commande.js` : la commande de démonstration.
@@ -28,7 +29,9 @@ Projet personnel de Yves Désiré Goabi. Site statique : du HTML, du CSS et du J
    images comme la surface d'un cylindre, puis les fond l'une dans l'autre.
 3. **Pourquoi le site reste-t-il léger ?** Seules les vues de face se chargent au début. Les vues du dos arrivent quand on ouvre
    une fiche. Si l'appareil peine, la scène baisse d'elle-même sa finesse.
-4. **Le défilement donne un seul nombre**, et tout en dépend : position, taille, lumière, angle, textes.
+4. **Comment les directions restent-elles séparées ?** Chaque geste reçoit une seule direction dès son début. Gauche et droite
+   changent de perruque ; haut et bas font défiler la page. Au pavé tactile, un geste compte pour une seule perruque,
+   même avec l'inertie.
 5. **Le panier garde les choix, jamais les prix.** Le prix est toujours recalculé, donc personne ne peut le modifier dans
    le navigateur. Dans une vraie boutique, le serveur referait ce calcul.
 6. **Accessibilité** : tout marche au clavier, les erreurs du formulaire sont expliquées, les animations se coupent si l'appareil
