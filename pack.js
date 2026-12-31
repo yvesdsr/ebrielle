@@ -17,7 +17,7 @@ export function installe() {
   function dessine() {
     const o = options();
     pieces.forEach((p, i) => {
-      const cm = o.longueurs[i], src = `img/tissages/${o.texture}-${o.teinte}.webp`, img = $('img', p);
+      const cm = o.longueurs[i], src = `${o.texture}-${o.teinte}.webp`, img = $('img', p);
       if (p.dataset.cm !== String(cm) || img.getAttribute('src') !== src) { p.classList.remove('balance'); void p.offsetWidth; p.classList.add('balance'); }   // il se balance un peu
       p.dataset.cm = cm; p.style.setProperty('--cm', cm); if (img.getAttribute('src') !== src) img.src = src;
       $('b', p).textContent = curseurs[i].sortie.textContent = `${cm} cm`;
@@ -26,6 +26,6 @@ export function installe() {
   }
   form.addEventListener('input', dessine);
   $('.degrade').onclick = () => { const plus = Math.min(+curseurs[0].value, PACK.max - 2 * PACK.pas); curseurs.forEach((c, i) => { c.value = plus + i * PACK.pas; }); dessine(); };
-  form.addEventListener('submit', e => { e.preventDefault(); const o = options(); vole(`img/tissages/${o.texture}-${o.teinte}.webp`, pieces[1].getBoundingClientRect(), $('.entete .bouton-panier')); ajoute('pack', o); });
+  form.addEventListener('submit', e => { e.preventDefault(); const o = options(); vole(`${o.texture}-${o.teinte}.webp`, pieces[1].getBoundingClientRect(), $('.entete .bouton-panier')); ajoute('pack', o); });
   dessine();
 }

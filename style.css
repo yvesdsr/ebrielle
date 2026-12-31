@@ -1,6 +1,6 @@
-@font-face{font-family:Bodoni;src:url(police/bodoni-moda-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:Bodoni;src:url(police/bodoni-moda-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:Instrument;src:url(police/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Bodoni;src:url(bodoni-moda-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Bodoni;src:url(bodoni-moda-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Instrument;src:url(instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
 :root{
   --nuit:#1c070b; --terre:#7b2d1f; --encre:#33100f; --bordeaux:#3d0f16; --cuivre:#c8693f; --or:#e3b36a; --creme:#f7e9d8;
@@ -131,7 +131,7 @@ em{font-style:italic}
 .tissage.balance{animation:balance 1.6s ease-out}
 @keyframes balance{20%{transform:rotate(2.4deg)}45%{transform:rotate(-1.6deg)}70%{transform:rotate(.8deg)}}
 .tissage div{height:calc(6.6% + 89.2%*var(--cm)/75);overflow:hidden;transition:height .9s var(--doux);--p:calc(var(--h)*.05);
-  -webkit-mask:url(img/pointes.png) 50% 100%/100% var(--p) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--p) + 1px) no-repeat;mask:url(img/pointes.png) 50% 100%/100% var(--p) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--p) + 1px) no-repeat}
+  -webkit-mask:url(pointes.png) 50% 100%/100% var(--p) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--p) + 1px) no-repeat;mask:url(pointes.png) 50% 100%/100% var(--p) no-repeat,linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--p) + 1px) no-repeat}
 .tissage img{display:block;height:var(--h);width:100%}
 .tissage b{position:absolute;left:0;right:0;top:calc(6.6% + 89.2%*var(--cm)/75);text-align:center;font-weight:400;transition:top .9s var(--doux);font-variant-numeric:tabular-nums}
 .pack-form{padding:clamp(3.5rem,8vw,7rem) var(--bord);display:grid;gap:1.5rem;align-content:center}

@@ -2,7 +2,7 @@
 // La marque est fictive : les prix, en francs CFA, sont des exemples.
 export const MARQUE = 'Ébrielle';
 
-// "image" = nom des fichiers dans img/muses/   "famille" = filtre de la collection
+// "image" = nom des images   "famille" = filtre de la collection
 // "longueurs" en cm, avec le supplement de prix. "photo" = la longueur montree par l'image.
 export const MUSES = [
   { image: 'lisse',   nom: 'Nuit d’Ébrié',    famille: 'lisse',   type: 'Lisse, raie au milieu', photo: 60, base: 135000, longueurs: { 45: 0, 60: 25000, 70: 45000 },

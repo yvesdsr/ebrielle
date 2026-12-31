@@ -29,7 +29,7 @@ const PAGES = [
   () => [cree('dl', {}, ...[['Nom', reponses.nom], ['Téléphone', reponses.telephone], ['Réception', libelle(LIVRAISONS, reponses.livraison)],
     ...(reponses.livraison === 'abidjan' ? [['Adresse', `${reponses.commune}, ${reponses.repere}`]] : []), ['Paiement', reponses.paiement === 'mobile' ? 'Mobile money (simulé)' : 'À la réception (simulé)']]
     .flatMap(([t, d]) => [cree('dt', { textContent: t }), cree('dd', { textContent: d })]))],
-  () => [cree('img', { src: 'img/ecrin.webp', width: 1200, height: 890, alt: 'Coffret Ébrielle' }), cree('p', { textContent: `Merci ${reponses.nom.split(' ')[0]}. Dans une vraie boutique, ta commande partirait maintenant. Ici, rien n’a été envoyé ni payé.` })],
+  () => [cree('img', { src: 'ecrin.webp', width: 1200, height: 890, alt: 'Coffret Ébrielle' }), cree('p', { textContent: `Merci ${reponses.nom.split(' ')[0]}. Dans une vraie boutique, ta commande partirait maintenant. Ici, rien n’a été envoyé ni payé.` })],
 ];
 
 // Ce qui est obligatoire a chaque etape, et le message si ca manque

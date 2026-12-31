@@ -21,8 +21,8 @@ export const sousTotal = () => lignes.reduce((s, l) => s + prix(l), 0);
 export function decrit(l) {
   const o = l.options;
   return l.sorte === 'pack'
-    ? { nom: 'Pack de trois tissages', image: `img/tissages/${o.texture}-${o.teinte}.webp`, detail: `${libelle(TEXTURES, o.texture)}, ${libelle(TEINTES, o.teinte).toLowerCase()}, ${o.longueurs.join(' / ')} cm${o.fermeture ? ', avec fermeture' : ''}` }
-    : { nom: muse(o.id).nom, image: `img/muses/p/${o.id}.webp`, detail: `${o.longueur} cm, densité ${libelle(DENSITES, o.densite).toLowerCase()}, bonnet ${libelle(BONNETS, o.bonnet).toLowerCase()}, dentelle ${libelle(DENTELLES, o.dentelle).toLowerCase()}` };
+    ? { nom: 'Pack de trois tissages', image: `${o.texture}-${o.teinte}.webp`, detail: `${libelle(TEXTURES, o.texture)}, ${libelle(TEINTES, o.teinte).toLowerCase()}, ${o.longueurs.join(' / ')} cm${o.fermeture ? ', avec fermeture' : ''}` }
+    : { nom: muse(o.id).nom, image: `${o.id}.webp`, detail: `${o.longueur} cm, densité ${libelle(DENSITES, o.densite).toLowerCase()}, bonnet ${libelle(BONNETS, o.bonnet).toLowerCase()}, dentelle ${libelle(DENTELLES, o.dentelle).toLowerCase()}` };
 }
 
 export function ajoute(sorte, options) {

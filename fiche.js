@@ -47,7 +47,7 @@ function ouvre(i) {
     }
     fenetre.showModal(); scene?.taille(); reveille();
   }
-  if (!scene) return $('.fiche-scene').replaceChildren(cree('img', { src: `img/muses/g/${MUSES[i].image}.webp`, alt: MUSES[i].type }));
+  if (!scene) return $('.fiche-scene').replaceChildren(cree('img', { src: `g-${MUSES[i].image}.webp`, alt: MUSES[i].type }));
   const bulle = $('.tourner span'); bulle.textContent = 'La perruque arrive…';
   scene.chargerTour(i).then(ok => {
     if (!etat.ouverte || etat.index !== i) return;
@@ -116,7 +116,7 @@ export function installe(s, t, r) {
 
   form.addEventListener('submit', e => {
     e.preventDefault(); const o = options(), z = zone.getBoundingClientRect(), large = innerWidth > 700;
-    vole(`img/muses/p/${o.id}.webp`, { left: z.left, top: z.top, width: z.width * (large ? .54 : 1), height: z.height * (large ? 1 : .47) }, $('.fiche-panier')); ajoute('perruque', o);
+    vole(`${o.id}.webp`, { left: z.left, top: z.top, width: z.width * (large ? .54 : 1), height: z.height * (large ? 1 : .47) }, $('.fiche-panier')); ajoute('perruque', o);
   });
   lis();
 }

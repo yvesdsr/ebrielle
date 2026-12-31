@@ -122,18 +122,18 @@ export class Scene {
 
   /** charge une planche (une grande image qui contient plusieurs angles) et range chaque angle a sa place */
   async planche(m, sorte, colonnes, premier, nombre, voulu = () => true) {
-    const p = await this.bitmap(`${this.dossier}/${m.image}-${sorte}.webp`), l = p.width / colonnes, h = l * 1.6;
+    const p = await this.bitmap(`${this.dossier}${m.image}-${sorte}.webp`), l = p.width / colonnes, h = l * 1.6;
     for (let i = 0; i < nombre && voulu(); i++) m.angles[premier + i] ||= await this.texture(p, i % colonnes * l, Math.floor(i / colonnes) * h, l, h);
     p.close();
   }
 
   async charger() {
-    this.dossier = `img/muses/${Math.min(innerWidth, innerHeight) < 700 ? 'p' : 'g'}`;     // images plus legeres sur telephone
-    const velours = await this.texture(await this.bitmap('img/rideau.jpg')); velours.wrapS = velours.wrapT = THREE.MirroredRepeatWrapping;
+    this.dossier = Math.min(innerWidth, innerHeight) < 700 ? "" : "g-";     // images plus legeres sur telephone
+    const velours = await this.texture(await this.bitmap('rideau.jpg')); velours.wrapS = velours.wrapT = THREE.MirroredRepeatWrapping;
     this.fond = this.ajoute(this.matiere(FOND, { velours: { value: velours }, eau: { value: 0 }, aspect: this.aspect, temps: this.temps, lumiere: { value: 0 }, halo: { value: 1 }, cx: { value: 0 } }), -100);
     this.rideau = this.ajoute(this.matiere(RIDEAU, { velours: { value: velours }, aspect: this.aspect, ouverture: { value: 0 }, temps: this.temps }), 100);
     // d'abord toutes les vues de face : la scene peut s'ouvrir
-    await Promise.all(this.muses.map(async m => { m.angles[5] = await this.texture(await this.bitmap(`${this.dossier}/${m.image}.webp`)); }));
+    await Promise.all(this.muses.map(async m => { m.angles[5] = await this.texture(await this.bitmap(`${this.dossier}${m.image}.webp`)); }));
     this.taille();
     // puis les autres angles, une perruque apres l'autre, sans bloquer l'ouverture
     (async () => { for (const m of this.muses) await this.planche(m, 'face', NB_FACE, 0, NB_FACE).catch(() => {}); })();

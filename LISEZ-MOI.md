@@ -4,16 +4,10 @@ Projet personnel de Yves Désiré Goabi. Site statique : du HTML, du CSS et du J
 
 ## Mettre le site en ligne (dépôt séparé du portfolio)
 
-1. **Décompresse le ZIP** (clic droit, « Extraire tout »). Ouvre le dossier obtenu : tu dois voir `index.html`,
-   les autres fichiers, et les trois dossiers `img`, `police` et `vendor`.
-2. Sur https://github.com/new, connecté à **yvesdsr**, crée un dépôt nommé `ebrielle`. Laisse-le vide.
-3. Clique sur « uploading an existing file ».
-4. Dans ton explorateur de fichiers, sélectionne **tout** (Ctrl + A), puis glisse l'ensemble dans la page GitHub.
-   Glisse les **dossiers eux-mêmes**, sans les ouvrir. N'utilise pas le bouton « choose your files » : il ne garde pas les dossiers.
-5. Vérifie la liste avant d'enregistrer : des noms doivent commencer par `img/`, `police/` et `vendor/`.
-   Si tu vois `ecrin.webp` au lieu de `img/ecrin.webp`, recharge la page et recommence.
-6. Clique sur « Commit changes ».
-7. Sur https://vercel.com/new, importe le dépôt `ebrielle`, choisis « Other », puis « Deploy ».
+1. **Décompresse le ZIP** (clic droit, « Extraire tout »). Tous les fichiers sont au même endroit, sans dossier.
+2. Sur ton dépôt `ebrielle`, clique sur « Add file », puis « Upload files ».
+3. Sélectionne **tout** (Ctrl + A), glisse l'ensemble dans la page, attends la fin, puis clique sur « Commit changes ».
+4. Vercel met le site à jour tout seul. Pour une première fois : https://vercel.com/new, importe le dépôt, « Other », « Deploy ».
 
 ## Les fichiers
 
@@ -24,7 +18,7 @@ Projet personnel de Yves Désiré Goabi. Site statique : du HTML, du CSS et du J
 - `fiche.js` : la fiche produit et le tour complet. `collection.js` : la grille et ses filtres.
 - `pack.js` : le composeur de tissages. `panier.js` : le panier. `commande.js` : la commande de démonstration.
 - `outils.js` : les petites fonctions partagées.
-- `img/muses/g` (ordinateur) et `img/muses/p` (téléphone) : la vue de face, puis deux planches, `-face` (11 angles) et `-dos` (19 angles).
+- `afro.webp`, `lisse.webp`, etc. (téléphone), et les mêmes avec `g-` devant (ordinateur) : la vue de face, puis deux planches, `-face` (11 angles) et `-dos` (19 angles).
 
 ## Pour l'expliquer en entretien
 

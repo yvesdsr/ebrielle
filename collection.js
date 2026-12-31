@@ -3,13 +3,13 @@ import { $, $$, cree, puces, calme } from './outils.js';
 import { MUSES, FAMILLES, prixPerruque, francs } from './contenu.js';
 
 const carte = m => {
-  const img = cree('img', { src: `img/muses/p/${m.image}.webp`, width: 400, height: 640, loading: 'lazy', alt: m.type });
+  const img = cree('img', { src: `${m.image}.webp`, width: 400, height: 640, loading: 'lazy', alt: m.type });
   const a = cree('a', { className: 'carte', href: `#perruque-${m.image}` }, img, cree('div', {}, cree('h3', { textContent: m.nom }), cree('span', { textContent: m.type }),
     cree('span', { textContent: 'dès ' + francs(prixPerruque({ id: m.image, longueur: Object.keys(m.longueurs)[0], densite: 'legere', dentelle: 'avant' })) })));
   if (!calme && matchMedia('(hover:hover)').matches) {
     // au premier passage de la souris, on charge les 11 vues ; ensuite la perruque suit la souris
     const toile = cree('canvas', { width: 400, height: 640 }), planche = cree('img'), trait = toile.getContext('2d'); let vue = -1;
-    a.onpointerenter = () => { planche.src ||= `img/muses/p/${m.image}-face.webp`; };
+    a.onpointerenter = () => { planche.src ||= `${m.image}-face.webp`; };
     a.onpointermove = e => {
       const r = a.getBoundingClientRect(), k = Math.min(10, Math.max(0, Math.floor((e.clientX - r.left) / r.width * 11)));
       if (k === vue || !planche.complete || !planche.naturalWidth) return;
